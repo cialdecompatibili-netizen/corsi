@@ -32,11 +32,14 @@ PUNTI CRITICI
 <p class="nz-pp-badge">{% if nz_dig %}Corso online{% else %}Prodotto fisico{% endif %}</p>
 <p class="nz-prezzo nz-pp-prezzo fw-bold"></p>
 <p class="nz-pp-breve">{{ nz_p.descrizione | escape }}</p>
-<div class="nz-pp-acq">
+<div class="nz-pp-acq{% if nz_dig %} nz-pp-corso{% endif %}">
 <div class="nz-step"><button type="button" class="nz-stp" data-d="-1" aria-label="Meno">&minus;</button><input type="number" class="nz-qta" min="1" max="20" value="1" aria-label="Quantit&agrave;"><button type="button" class="nz-stp" data-d="1" aria-label="Pi&ugrave;">+</button></div>
-<button type="button" class="btn btn-primary nz-add">Aggiungi al carrello</button>
+<button type="button" class="btn btn-primary nz-add">{% if nz_dig %}Iscriviti al corso{% else %}Aggiungi al carrello{% endif %}</button>
 <span class="nz-ok" aria-live="polite"></span>
 </div>
+{%- if nz_dig %}
+<ul class="nz-pp-inc"><li>100% online, da qualsiasi dispositivo</li><li>Accesso immediato dopo il pagamento</li><li>Segui quando vuoi, dove vuoi</li></ul>
+{%- endif %}
 </div>
 </div>
 <section class="nz-pp-desc"><h2>Descrizione</h2>
